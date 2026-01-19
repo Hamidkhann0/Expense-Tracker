@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 400px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2f3640;
+    }
+
+    .balance {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .balance h3 {
+      font-size: 18px;
+      color: #718093;
+    }
+
+    .balance p {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2f3640;
+    }
+
+    .inc-exp-container {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+      padding: 15px;
+      background: #f1f2f6;
+      border-radius: 10px;
+    }
+
+    .inc-exp-container div {
+      flex: 1;
+      text-align: center;
+    }
+
+    .income p {
+      color: #44bd32;
+      font-weight: bold;
+    }
+
+    .expense p {
+      color: #e84118;
+      font-weight: bold;
+    }
+
+    ul {
+      list-style: none;
+      margin: 20px 0;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    ul li {
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      border-right: 5px solid;
+    }
+
+    ul li.plus {
+      border-color: #44bd32;
+    }
+
+    ul li.minus {
+      border-color: #e84118;
+    }
+
+    form {
+      margin-top: 20px;
+    }
+
+    form input,
+    form select,
+    form button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #dcdde1;
+      font-size: 14px;
+    }
+
+    form select {
+      background: #fff;
+      cursor: pointer;
+    }
+
+    form button {
+      background: #273c75;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    form button:hover {
+      background: #40739e;
+    }
+
+  .delete-btn {
+  margin-left: 10px;
+  background: #e84118;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.delete-btn:hover {
+  background: #c23616;
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Expense Tracker</h2>
+
+    <div class="balance">
+      <h3>Your Balance</h3>
+      <p>Rs 0.00</p>
+    </div>
+
+    <div class="inc-exp-container">
+      <div class="income">
+        <h4>Income</h4>
+        <p>+Rs 0.00</p>
+      </div>
+      <div class="expense">
+        <h4>Expense</h4>
+        <p>-Rs 0.00</p>
+      </div>
+    </div>
+
+    <h3>History</h3>
+    <ul id="list">
+      <!-- <li class="minus">Groceries <span>-Rs 50</span></li>
+      <li class="plus">Salary <span>+Rs 500</span></li> -->
+    </ul>
+
+    <h3>Add New Transaction</h3>
+    <form>
+      <input id="nameexpense" type="text" placeholder="Enter text..." required>
+      <input id="amount" type="number" placeholder="Enter amount..." required>
+      <select id="type" required>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <button id="submitbtn" type="button">Add Transaction</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
